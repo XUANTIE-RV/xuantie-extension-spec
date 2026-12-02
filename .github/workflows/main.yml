@@ -11,26 +11,10 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+    container: ghcr.io/riscv/riscv-docs-base-container-image:ubuntu2604-2026-11-30@sha256:73ff1d7e2a8c7c1dd65a6265302195f9246f8fde344390edfd5ec9747ba6c6ff
 
     steps:
     - uses: actions/checkout@v4
-
-    - name: Install Ubuntu packages
-      run: |
-        sudo apt-get update
-        sudo apt-get install -y nodejs build-essential  npm ruby make ruby-dev git asciidoctor curl ghostscript libpango1.0-dev libwebp-dev libgdk-pixbuf-2.0-dev
-        # workaround
-        sudo gem install mathematical -v 1.6.14
-        sudo gem install asciidoctor
-        sudo gem install asciidoctor-pdf
-        sudo gem install asciidoctor-diagram
-        sudo gem install asciidoctor-bibtex
-        sudo gem install asciidoctor-mathematical
-        sudo gem install coderay
-        sudo npm i npm@latest -g
-        sudo npm install -g bytefield-svg
-        sudo npm install -g wavedrom-cli
-        export PATH="$PATH:node_modules/.bin/"
 
     - name: Build
       run: make
