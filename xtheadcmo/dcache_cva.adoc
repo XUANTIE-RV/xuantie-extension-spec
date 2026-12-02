@@ -27,20 +27,15 @@ If a cache line is dirty it will be written back to the next-level storage.
 Operation::
 [source,sail]
 --
-if (priv_level == U)
-{
-  <raise illegal instruction exception>
-}
-
 <write back all dirty data cache lines matching the VA>
 --
 
 Permission::
-This instruction can be executed in all privilege levels higher than `U` mode.
-Attempts to execute this instruction in `U` mode raise an illegal instruction exception.
+This instruction can be executed at all privilege levels.
+Execution in U-mode requires the `th.sxstatus`.UCME bit to be `1`.
 
 Exceptions::
-This instruction does not trigger any exceptions.
+Address translation or permission checks for the specified virtual address can raise an exception.
 
 Included in::
 [%header,cols="4,2"]
