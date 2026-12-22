@@ -1,0 +1,77 @@
+[#xxtaioe-instructions]
+=== Enqueue instructions
+
+The `rs2` field encodes the index _i_ of the first source register,
+where 0 ≤ _i_ ≤ 24. The group ends at `x[i+7]`. For each _k_ from 0
+through 7, register `x[i+k]` supplies bits `64*k+63` through `64*k`
+of the 512-bit input. For example, encoding 10 in `rs2` selects `x10`
+through `x17`, with `x10` at the least significant end.
+
+....
+input[511:0] = {x17, x16, x15, x14, x13, x12, x11, x10}
+....
+
+[#xxtaioe-senq,reftext="Supervisor enqueue"]
+==== xt.senq.64b
+
+`xt.senq.64b` _rd_, _rs2_, _rs1_ submits the register group unchanged.
+Machine and supervisor software can use this form to supply every
+field of a descriptor.
+
+[wavedrom, , svg]
+....
+{reg:[
+    {bits: 7, name: '0101111'},
+    {bits: 5, name: 'rd'},
+    {bits: 3, name: '110'},
+    {bits: 5, name: 'rs1'},
+    {bits: 5, name: 'rs2'},
+    {bits: 7, name: '0000000'}
+]}
+....
+
+[#xxtaioe-uenq,reftext="User enqueue"]
+==== xt.uenq.64b
+
+`xt.uenq.64b` _rd_, _rs2_, _rs1_ replaces the low `dlen` bits of the
+descriptor with the low `dlen` bits of `suenq.DATA` before submission.
+This substitution applies in every privilege mode. User software can
+issue the instruction without direct access to <<xxtaioe-suenq,`suenq`>>.
+
+[wavedrom, , svg]
+....
+{reg:[
+    {bits: 7, name: '0101111'},
+    {bits: 5, name: 'rd'},
+    {bits: 3, name: '110'},
+    {bits: 5, name: 'rs1'},
+    {bits: 5, name: 'rs2'},
+    {bits: 7, name: '0000100'}
+]}
+....
+
+[#xxtaioe-example]
+==== Encoding example
+
+Suppose `x5` holds the port address and `x10` through `x17` hold the
+descriptor. The two alternatives below both return status in `x6`.
+Bit 27 selects the user form. For the inputs
+in <<xxtaioe-insertion>>, `suenq.DL = 0b10` and the two instructions
+submit different queue identifiers.
+
+[cols="6,4,5",stripes=even,options="header"]
+|===
+|Assembly |Instruction word |Descriptor bits 63:0
+|`xt.senq.64b x6, x10, x5` |`0x00a2e32f` |`0x1122334455667788`
+|`xt.uenq.64b x6, x10, x5` |`0x08a2e32f` |`0x112233445566c3d4`
+|===
+
+Assemblers with the R-type `.insn` directive take the register operands
+in the order _rd_, _rs1_, _rs2_. In this syntax the address register
+`x5` precedes the first data register `x10`.
+
+[source,asm]
+----
+.insn r 0x2f, 0x6, 0x00, x6, x5, x10   # xt.senq.64b
+.insn r 0x2f, 0x6, 0x04, x6, x5, x10   # xt.uenq.64b
+----

@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="322" viewBox="0 0 960 322">
+  <title>One atomic enqueue from an RV64 hart to a device queue</title>
+  <desc>Register x5 holds the port address. Registers x17 through x10 supply a descriptor, with x10 at the low end. A user enqueue substitutes the low field from suenq. The device accepts the descriptor as one entry and reports status in x6.</desc>
+  <g stroke-width="1.6">
+    <rect x="2" y="2" width="554" height="318" rx="9" fill="#f5f6fb" stroke="#b4b9d2"/>
+    <rect x="697" y="2" width="261" height="318" rx="9" fill="#f2f8f7" stroke="#a4cabe"/>
+    <rect x="21" y="59" width="182" height="42" rx="4" fill="#fff" stroke="#596185"/>
+    <rect x="21" y="150" width="512" height="51" rx="4" fill="#e5e8fa" stroke="#49468c"/>
+    <path d="M85 150v51 M149 150v51 M213 150v51 M277 150v51 M341 150v51 M405 150v51 M469 150v51" stroke="#7774ad"/>
+    <rect x="21" y="258" width="182" height="42" rx="4" fill="#fff" stroke="#596185"/>
+    <rect x="719" y="59" width="217" height="42" rx="4" fill="#fff" stroke="#267267"/>
+    <rect x="719" y="122" width="217" height="37" rx="3" fill="#dfebe8" stroke="#a4cabe"/>
+    <rect x="719" y="165" width="217" height="45" rx="3" fill="#106b60" stroke="#106b60"/>
+    <rect x="719" y="216" width="217" height="30" rx="3" fill="#fff" stroke="#82aa9f" stroke-dasharray="5 4"/>
+  </g>
+  <g font-family="sans-serif" font-size="20" fill="#202846" text-anchor="middle">
+    <g text-anchor="start" font-size="24" font-weight="bold">
+      <text x="22" y="38">RV64 hart</text>
+      <text x="718" y="38" fill="#155d54">Device queue</text>
+    </g>
+    <text x="112" y="87">x5   Address</text>
+    <text x="112" y="286">x6   Status</text>
+    <text x="827" y="87" fill="#155d54">I/O port</text>
+    <g font-size="18" fill="#4b5576">
+      <text x="21" y="137" text-anchor="start">Descriptor</text>
+      <text x="533" y="137" text-anchor="end">Low bits</text>
+      <text x="827" y="147">Earlier entry</text>
+      <text x="827" y="238">Free slot</text>
+      <text x="467" y="267">Enqueue result</text>
+    </g>
+    <g fill="#32316e" font-weight="bold">
+      <text x="53" y="183">x17</text><text x="117" y="183">x16</text>
+      <text x="181" y="183">x15</text><text x="245" y="183">x14</text>
+      <text x="309" y="183">x13</text><text x="373" y="183">x12</text>
+      <text x="437" y="183">x11</text><text x="501" y="183">x10</text>
+    </g>
+    <text x="827" y="195" fill="#fff" font-weight="bold">New entry</text>
+    <text x="625" y="165" fill="#106b60" font-weight="bold">64 bytes</text>
+    <text x="473" y="236" fill="#8b480c" text-anchor="end" font-size="18">suenq.DATA for the user form</text>
+  </g>
+  <g stroke-width="2.7" fill="none">
+    <path d="M203 80H716 M705 74l11 6 -11 6 M827 257v22H206 M217 273l-11 6 11 6" stroke="#596185"/>
+    <path d="M533 187H716 M705 181l11 6 -11 6" stroke="#106b60" stroke-width="3.6"/>
+    <path d="M483 230h28v-26 M505 215l6 -11 6 11" stroke="#a55509"/>
+  </g>
+</svg>

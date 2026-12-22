@@ -1,0 +1,49 @@
+[#xxtaioe-suenq]
+=== Supervisor user enqueue register (suenq)
+
+The 64-bit supervisor CSR `suenq` has the address `0x9d0`.
+Both read/write fields reset to zero. Changing `DL` leaves the
+transfer size at 64 bytes.
+
+[wavedrom, , svg]
+....
+{reg:[
+    {bits: 32, name: 'DATA'},
+    {bits: 30, name: 'Reserved'},
+    {bits: 2, name: 'DL'}
+], config: {bits: 64, lanes: 2, hspace: 740}}
+....
+
+[cols="2,3,8",stripes=even,options="header"]
+|===
+|Bits |Field |Meaning
+|63:62 |`DL` |Selects the number of bits to replace, `dlen = 32 - 8 * DL`.
+|61:32 |Reserved |Reserved for future use.
+|31:0 |`DATA` |The low `dlen` bits replace the same bits of the descriptor.
+|===
+
+[#xxtaioe-insertion]
+==== Example with a 16-bit queue identifier
+
+A device uses descriptor bits 15 through 0 as a queue identifier.
+Writing `0x80000000a1b2c3d4` to `suenq` selects `DL = 0b10` and
+identifier `0xc3d4`. The thread supplies the other 496 bits.
+
+[#xxtaioe-merge]
+.A user enqueue replaces two bytes of the descriptor and preserves the other 62 bytes.
+image::xxtaioe-merge.svg[Bit positions and values used to form the low 64 bits of a user descriptor,align=center,pdfwidth=100%]
+
+Only `DL` varies below. The inputs are `x10 = 0x1122334455667788`
+and `DATA = 0xa1b2c3d4`.
+
+[cols="2,2,4,5",stripes=even,options="header"]
+|===
+|`DL` |`dlen` |Bits from `DATA` |User descriptor bits 63 through 0
+|`00` |32 |`0xa1b2c3d4` |`0x11223344a1b2c3d4`
+|`01` |24 |`0xb2c3d4` |`0x1122334455b2c3d4`
+|`10` |16 |`0xc3d4` |`0x112233445566c3d4`
+|`11` |8  |`0xd4` |`0x11223344556677d4`
+|===
+
+The reset value replaces the low 32 bits with zeros. If threads use
+different identifiers, restore `suenq` before the next thread submits work.

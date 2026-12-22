@@ -1,0 +1,27 @@
+[#xxtaioe-access]
+=== Privilege checks
+
+Direct reads and writes of `suenq` and execution of `xt.senq.64b`
+follow the same privilege rules. In VS-mode, either operation raises
+a virtual-instruction exception (exception code 22). In U-mode and
+VU-mode, either operation raises an illegal-instruction exception
+(exception code 2).
+
+[cols="2,6,4,4",stripes=even,options="header"]
+|===
+|Mode |Direct access to `suenq` |`xt.senq.64b` |`xt.uenq.64b`
+|M |Read/write |Allowed |Allowed
+|S or HS |Read/write |Allowed |Allowed
+|U |Illegal instruction (2) |Illegal instruction (2) |Allowed
+|VS |Virtual instruction (22) |Virtual instruction (22) |Allowed
+|VU |Illegal instruction (2) |Illegal instruction (2) |Allowed
+|===
+
+The user form `xt.uenq.64b` is available in every mode. It uses
+`suenq.DL` and `suenq.DATA` implicitly. This lets a guest submit work
+while the host retains control of the selected descriptor field.
+
+For example, in <<xxtaioe-insertion>>, a guest that supplies `0x7788`
+in the low 16 bits of `x10` still submits queue identifier `0xc3d4`
+with `xt.uenq.64b`. In VS-mode, trying to change `suenq` or to submit
+the unmodified descriptor with `xt.senq.64b` raises exception 22.

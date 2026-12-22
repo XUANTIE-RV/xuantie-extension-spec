@@ -1,0 +1,52 @@
+[#xxtaioe]
+== Atomic I/O enqueue (XXTAioe)
+
+The `XXTAioe` extension lets an RV64 hart submit a 64-byte descriptor
+to a device queue in one instruction. The device accepts the entire
+descriptor or leaves the queue unchanged. Two harts can submit work to
+the same address without interleaving the words of their descriptors.
+
+Version 1.0 defines two instructions. Both take the descriptor from
+eight consecutive integer registers. The user form lets the supervisor
+supply a field such as a queue identifier on every submission.
+
+[cols="5,7",stripes=even,options="header"]
+|===
+|Instruction |Descriptor delivered to the device
+|<<xxtaioe-senq,`xt.senq.64b`>> _rd_, _rs2_, _rs1_ |All 512 bits come from the register group.
+|<<xxtaioe-uenq,`xt.uenq.64b`>> _rd_, _rs2_, _rs1_ |The low 8, 16, 24 or 32 bits come from `suenq`.
+|===
+
+[#xxtaioe-submission]
+.A successful enqueue from registers `x10` through `x17`. The status in `x6` reports acceptance. The device can execute the work later.
+image::xxtaioe-submit.svg[Register group and address feeding one device enqueue with status returned to the hart,align=center,pdfwidth=100%]
+
+[#xxtaioe-result]
+=== Address and result
+
+The hart treats the address in `rs1` as an I/O destination. It raises a
+store/AMO address-misaligned exception if the address is not aligned
+to 64 bytes. If the region's coherence, cacheability or idempotency
+attributes disallow the I/O operation, it raises a store/AMO access
+fault.
+
+On normal completion, the instruction writes one of the following
+64-bit values to `rd`. Using `x0` for `rd` discards the result and still
+performs the enqueue operation.
+
+[cols="4,8",stripes=even,options="header"]
+|===
+|Value in `rd` |Meaning
+|`0` |The device accepted the descriptor.
+|`1` |The enqueue failed. The device did not accept the descriptor.
+|`0xffffffffffffffff` |The destination does not support the operation.
+|===
+
+<<<
+include::xxtaioe/instructions.adoc[]
+
+<<<
+include::xxtaioe/suenq.adoc[]
+
+<<<
+include::xxtaioe/access.adoc[]

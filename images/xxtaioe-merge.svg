@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="300" viewBox="0 0 960 300">
+  <title>How a user enqueue inserts a 16-bit identifier</title>
+  <desc>DL equals binary 10. The upper six bytes 11 22 33 44 55 66 come from x10. The two bytes c3 d4 from suenq.DATA replace 77 88. The outgoing low 64 bits are 112233445566c3d4 in hexadecimal.</desc>
+  <g stroke-width="1.6">
+    <rect x="208" y="36" width="552" height="49" fill="#e5e8fa" stroke="#49468c"/>
+    <rect x="760" y="36" width="184" height="49" fill="#f4f5f8" stroke="#b6bbcc"/>
+    <rect x="576" y="130" width="184" height="49" fill="#f4f5f8" stroke="#b6bbcc"/>
+    <rect x="760" y="130" width="184" height="49" fill="#fff0d8" stroke="#a55509"/>
+    <rect x="208" y="231" width="552" height="49" fill="#e5e8fa" stroke="#49468c"/>
+    <rect x="760" y="231" width="184" height="49" fill="#fff0d8" stroke="#a55509"/>
+  </g>
+  <path d="M241 86v144h255V86Z" fill="#f0f1fb"/>
+  <path d="M790 180v50h124v-50Z" fill="#fff7ea"/>
+  <g stroke-width="2.7" fill="none">
+    <path d="M369 85v142 M362 215l7 12 7 -12" stroke="#49468c"/>
+    <path d="M852 179v48 M845 215l7 12 7 -12" stroke="#a55509"/>
+  </g>
+  <g font-family="sans-serif" font-size="21" fill="#202846">
+    <g font-weight="bold">
+      <text x="6" y="68">x10</text>
+      <text x="6" y="163" fill="#8b480c">suenq.DATA</text>
+      <text x="6" y="263">Output [63:0]</text>
+    </g>
+    <g fill="#4b5576" font-size="18">
+      <text x="208" y="24">63</text><text x="576" y="117">31</text>
+      <text x="751" y="24" text-anchor="end">16</text><text x="769" y="24">15</text>
+      <text x="944" y="24" text-anchor="end">0</text>
+      <text x="852" y="115" text-anchor="middle" fill="#8b480c">DL = 0b10</text>
+      <text x="380" y="153" fill="#49468c">Keep</text>
+      <text x="380" y="176" fill="#49468c">48 bits</text>
+      <text x="775" y="212" text-anchor="end" fill="#8b480c">Insert 16 bits</text>
+    </g>
+    <g font-size="25" text-anchor="middle" font-weight="bold">
+      <text x="484" y="69" fill="#32316e">11 &#160; 22 &#160; 33 &#160; 44 &#160; 55 &#160; 66</text>
+      <text x="852" y="69" fill="#757d92">77 &#160; 88</text>
+      <text x="668" y="163" fill="#757d92">a1 &#160; b2</text>
+      <text x="852" y="163" fill="#8b480c">c3 &#160; d4</text>
+      <text x="484" y="264" fill="#32316e">11 &#160; 22 &#160; 33 &#160; 44 &#160; 55 &#160; 66</text>
+      <text x="852" y="264" fill="#8b480c">c3 &#160; d4</text>
+    </g>
+  </g>
+</svg>
